@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guestbook</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f5f6fa;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    form {
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 24px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    button {
+      background: #4a6cf7;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #3454d1;
+    }
+
+    .message {
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .message strong {
+      color: #4a6cf7;
+    }
+
+    nav {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      margin: 0 8px;
+      color: #4a6cf7;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>📖 Guestbook</h1>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/hello/Friend">Hello</a>
+  </nav>
+
+  <form action="/sign" method="POST">
+    <input type="text" name="name" placeholder="Your name" required>
+    <textarea name="message" rows="3" placeholder="Your message" required></textarea>
+    <button type="submit">Sign Guestbook</button>
+  </form>
+
+  <h2>Messages</h2>
+  {% if messages %}
+  {% for m in messages|reverse %}
+  <div class="message">
+    <strong>{{ m.name }}</strong>
+    <p>{{ m.message }}</p>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p>No messages yet. Be the first to sign!</p>
+  {% endif %}
+</body>
+
+</html>
